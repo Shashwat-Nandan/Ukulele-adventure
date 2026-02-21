@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Ukulele Adventure! | 15-Day Learning Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sun:#FFB347;--ocean:#2E86AB;--ocean-dark:#1a5c7a;--coral:#F6511D;
+  --palm:#7FB800;--palm-dark:#5a8400;--sand:#FFF8EE;--sand-dark:#F5E6D0;
+  --lava:#E63946;--sky:#E8F4F8;--coconut:#1A1A2E;--drift:#666;
+  --purple:#9B5DE5;--pink:#F15BB5;
+  --radius:16px;--radius-sm:10px;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;background:var(--sand);color:var(--coconut);
+  line-height:1.7;overflow-x:hidden;
+}
+
+/* ===== GRAIN OVERLAY ===== */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1a5c7a 0%,#2E86AB 30%,#FFB347 70%,#F6511D 100%);
+  overflow:hidden;text-align:center;padding:2rem;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 80%,rgba(255,179,71,.3),transparent 60%),
+             radial-gradient(ellipse at 70% 20%,rgba(46,134,171,.4),transparent 50%);
+}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(2.8rem,7vw,5.5rem);
+  color:#fff;line-height:1.1;margin-bottom:.5rem;
+  text-shadow:0 4px 30px rgba(0,0,0,.2);
+  animation:floatIn .8s ease-out;
+}
+.hero .subtitle{
+  font-size:clamp(1.1rem,2.5vw,1.6rem);color:rgba(255,255,255,.9);
+  font-weight:500;margin-bottom:2rem;animation:floatIn .8s ease-out .15s both;
+}
+.hero .age-badge{
+  display:inline-block;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:.5rem 1.5rem;
+  color:#fff;font-weight:600;font-size:.95rem;animation:floatIn .8s ease-out .3s both;
+}
+.hero .scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.7);font-size:.85rem;animation:bounce 2s infinite;
+}
+@keyframes floatIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+
+/* Floating ukulele shapes */
+.float-shape{
+  position:absolute;border-radius:50%;opacity:.1;animation:float 20s infinite ease-in-out;
+}
+.float-shape:nth-child(1){width:300px;height:300px;background:#fff;top:10%;left:-5%;animation-delay:0s}
+.float-shape:nth-child(2){width:200px;height:200px;background:#FFB347;bottom:10%;right:-3%;animation-delay:-7s}
+.float-shape:nth-child(3){width:150px;height:150px;background:#fff;top:40%;right:10%;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(30px,-30px) rotate(5deg)}66%{transform:translate(-20px,20px) rotate(-3deg)}}
+
+/* ===== NAVIGATION ===== */
+.nav-bar{
+  position:sticky;top:0;z-index:100;background:rgba(255,248,238,.92);
+  backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.06);
+  padding:.6rem 0;
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 1.5rem;
+  display:flex;align-items:center;gap:1rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{
+  font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--ocean);
+  white-space:nowrap;font-weight:700;flex-shrink:0;
+}
+.nav-pills{display:flex;gap:.35rem;flex-shrink:0}
+.nav-pill{
+  padding:.35rem .7rem;border-radius:50px;font-size:.75rem;font-weight:700;
+  background:transparent;border:2px solid transparent;color:var(--drift);
+  cursor:pointer;transition:.2s;white-space:nowrap;font-family:'Nunito',sans-serif;
+}
+.nav-pill:hover{background:var(--sky);color:var(--ocean)}
+.nav-pill.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.nav-pill.week-label{
+  background:none;color:var(--coral);font-size:.65rem;cursor:default;
+  padding:.35rem .3rem;letter-spacing:.04em;text-transform:uppercase;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.section{display:none;animation:fadeUp .4s ease-out}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== INTRO SECTION ===== */
+.intro-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.5rem 0;
+}
+@media(max-width:600px){.intro-grid{grid-template-columns:1fr}}
+.info-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);
+  transition:.2s;
+}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.info-card h3{
+  font-family:'Baloo 2',cursive;font-size:1.15rem;margin-bottom:.5rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.info-card .icon{font-size:1.4rem}
+
+/* ===== STRING REF ===== */
+.string-ref{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
+  margin:1.5rem 0;
+}
+.string-box{
+  text-align:center;padding:1rem .5rem;border-radius:var(--radius-sm);
+  font-family:'Baloo 2',cursive;font-weight:700;
+  border:2px solid rgba(0,0,0,.06);transition:.2s;cursor:default;
+}
+.string-box:hover{transform:scale(1.05)}
+.string-box .note{font-size:2rem;display:block}
+.string-box .label{font-size:.7rem;color:var(--drift);font-family:'Nunito',sans-serif;font-weight:600}
+.string-box.s4{background:#f0e8ff;color:#9B5DE5}
+.string-box.s3{background:#eaf5e0;color:#5a8400}
+.string-box.s2{background:#fff0e8;color:#F6511D}
+.string-box.s1{background:#e8f4f8;color:#2E86AB}
+
+/* ===== FINGER REF ===== */
+.finger-ref{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0 2rem;
+}
+.finger-box{
+  text-align:center;padding:.8rem .5rem;border-radius:var(--radius-sm);
+  background:#fff;border:2px solid rgba(0,0,0,.06);
+}
+.finger-box .num{
+  font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;
+  display:block;line-height:1;
+}
+.finger-box .fname{font-size:.85rem;font-weight:600;color:var(--coconut)}
+.finger-box .fdesc{font-size:.7rem;color:var(--drift)}
+
+/* ===== DAY HEADER ===== */
+.day-header{
+  display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;
+  padding-bottom:1rem;border-bottom:3px solid var(--ocean);
+}
+.day-num{
+  width:60px;height:60px;border-radius:50%;background:var(--ocean);
+  color:#fff;font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.day-title-text h2{
+  font-family:'Baloo 2',cursive;font-size:clamp(1.4rem,3vw,1.8rem);
+  color:var(--coconut);line-height:1.2;
+}
+.day-title-text .day-meta{font-size:.85rem;color:var(--drift);margin-top:.2rem}
+.day-title-text .day-meta span{margin-right:1rem}
+
+/* ===== CONTENT BLOCKS ===== */
+.block{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  margin-bottom:1.2rem;border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 2px 12px rgba(0,0,0,.04);
+}
+.block-label{
+  font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;
+  margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;
+}
+.block-label.warmup{color:var(--sun)}
+.block-label.lesson{color:var(--ocean)}
+.block-label.exercise{color:var(--coral)}
+.block-label.song{color:var(--palm)}
+.block-label.diagram{color:var(--lava)}
+
+.block ul{list-style:none;padding:0}
+.block ul li{
+  padding:.4rem 0 .4rem 1.5rem;position:relative;font-size:.95rem;
+}
+.block ul li::before{
+  content:'';position:absolute;left:0;top:.85rem;
+  width:8px;height:8px;border-radius:50%;
+}
+.warmup-list li::before{background:var(--sun)}
+.lesson-list li::before{background:var(--ocean)}
+.exercise-list li::before{background:var(--coral)}
+.song-list li::before{background:var(--palm)}
+
+.sub-heading{
+  font-weight:700;color:var(--coconut);margin:1rem 0 .3rem;
+  font-size:.95rem;padding-left:0;
+}
+.sub-heading::before{display:none !important}
+
+/* ===== TIP & FUN FACT BOXES ===== */
+.tip-box,.fact-box{
+  border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-top:1rem;
+  font-size:.9rem;display:flex;gap:.8rem;align-items:flex-start;
+}
+.tip-box{background:#eaf5e0;border-left:4px solid var(--palm)}
+.fact-box{background:#fff0e8;border-left:4px solid var(--coral)}
+.tip-box .box-icon,.fact-box .box-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.tip-box strong{color:var(--palm-dark)}
+.fact-box strong{color:var(--coral)}
+
+/* ===== CHORD DIAGRAM (SVG) ===== */
+.chord-diagrams{
+  display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;
+  margin:1rem 0;
+}
+.chord-diagram-wrap{text-align:center}
+.chord-svg{
+  display:block;margin:0 auto;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.08));
+}
+
+/* ===== STRUM PATTERN ===== */
+.strum-pattern{
+  margin:1rem 0;background:#fff;border-radius:var(--radius-sm);
+  padding:1.2rem;border:1px solid rgba(0,0,0,.06);
+}
+.strum-title{
+  font-family:'Baloo 2',cursive;font-size:1rem;color:var(--ocean);
+  text-align:center;margin-bottom:.8rem;
+}
+.strum-beats{
+  display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;
+}
+.strum-beat{
+  width:60px;text-align:center;border-radius:var(--radius-sm);
+  padding:.5rem .2rem;transition:.2s;cursor:default;
+}
+.strum-beat:hover{transform:scale(1.1)}
+.strum-beat.down{background:var(--sky)}
+.strum-beat.up{background:#fff0e8}
+.strum-arrow{font-size:1.8rem;font-weight:800;line-height:1}
+.strum-beat.down .strum-arrow{color:var(--ocean)}
+.strum-beat.up .strum-arrow{color:var(--coral)}
+.strum-dir{font-size:.65rem;font-weight:700;color:var(--drift);text-transform:uppercase}
+.strum-count{font-size:.7rem;color:var(--drift);margin-top:.2rem}
+
+/* ===== FINGERPICK PATTERN ===== */
+.pick-pattern{
+  margin:1rem 0;background:#fff;border-radius:var(--radius-sm);
+  padding:1.2rem;border:1px solid rgba(0,0,0,.06);
+}
+.pick-title{
+  font-family:'Baloo 2',cursive;font-size:1rem;color:var(--ocean);
+  text-align:center;margin-bottom:.8rem;
+}
+.pick-steps{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.pick-step{
+  width:80px;text-align:center;border-radius:var(--radius-sm);
+  padding:.6rem .3rem;transition:.2s;cursor:default;
+}
+.pick-step:hover{transform:scale(1.08)}
+.pick-step.thumb{background:#f0e8ff}
+.pick-step.index{background:#fff0e8}
+.pick-step.middle{background:#eaf5e0}
+.pick-finger{font-size:1.5rem;font-weight:800;font-family:'Baloo 2',cursive}
+.pick-step.thumb .pick-finger{color:var(--purple)}
+.pick-step.index .pick-finger{color:var(--coral)}
+.pick-step.middle .pick-finger{color:var(--palm)}
+.pick-string{font-size:.65rem;color:var(--drift);font-weight:600}
+
+/* ===== PROGRESS TRACKER ===== */
+.progress-bar-wrap{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  margin-bottom:2rem;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);
+}
+.progress-label{
+  font-family:'Baloo 2',cursive;font-size:1rem;color:var(--ocean);
+  margin-bottom:.5rem;
+}
+.progress-track{
+  height:12px;background:var(--sand-dark);border-radius:50px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--ocean),var(--palm));
+  border-radius:50px;transition:width .5s ease;
+}
+.progress-days{
+  display:flex;justify-content:space-between;margin-top:.5rem;
+  font-size:.7rem;color:var(--drift);font-weight:600;
+}
+
+/* ===== TRACKER TABLE ===== */
+.tracker-grid{
+  display:grid;gap:.5rem;margin:1.5rem 0;
+}
+.tracker-row{
+  display:grid;grid-template-columns:60px 1fr 80px;gap:.5rem;
+  align-items:center;padding:.6rem .8rem;border-radius:var(--radius-sm);
+  background:#fff;border:1px solid rgba(0,0,0,.05);transition:.15s;
+  cursor:pointer;
+}
+.tracker-row:hover{box-shadow:var(--shadow);transform:translateX(4px)}
+.tracker-row.done{background:#eaf5e0;border-color:var(--palm)}
+.tracker-day{
+  font-family:'Baloo 2',cursive;font-weight:700;color:var(--ocean);font-size:.95rem;
+}
+.tracker-topic{font-size:.88rem}
+.tracker-check{
+  width:28px;height:28px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;cursor:pointer;transition:.2s;margin-left:auto;
+  font-size:1rem;
+}
+.tracker-row.done .tracker-check{
+  background:var(--palm);border-color:var(--palm);color:#fff;
+}
+
+/* ===== CHORD REF PAGE ===== */
+.chord-ref-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;
+}
+@media(max-width:550px){.chord-ref-grid{grid-template-columns:1fr}}
+.chord-ref-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;
+  border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);transition:.2s;
+}
+.chord-ref-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.chord-ref-card .chord-name{
+  font-family:'Baloo 2',cursive;font-size:1.2rem;color:var(--ocean);margin-bottom:.3rem;
+}
+.chord-ref-card .chord-desc{font-size:.8rem;color:var(--drift);margin-top:.5rem}
+.chord-ref-card .chord-feel{
+  display:inline-block;margin-top:.3rem;padding:.2rem .8rem;border-radius:50px;
+  font-size:.75rem;font-weight:600;
+}
+.feel-happy{background:#eaf5e0;color:var(--palm-dark)}
+.feel-sad{background:#f0e8ff;color:var(--purple)}
+.feel-warm{background:#fff0e8;color:var(--coral)}
+.feel-bold{background:#e8f4f8;color:var(--ocean)}
+
+/* ===== FOOTER ===== */
+.site-footer{
+  background:var(--coconut);color:rgba(255,255,255,.6);text-align:center;
+  padding:3rem 1.5rem;font-size:.85rem;
+}
+.site-footer .footer-title{
+  font-family:'Baloo 2',cursive;font-size:1.5rem;color:#fff;margin-bottom:.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .main{padding:1.5rem 1rem 3rem}
+  .block{padding:1.2rem}
+  .day-num{width:48px;height:48px;font-size:1.2rem}
+  .chord-diagrams{gap:1rem}
+  .strum-beat{width:50px}
+  .pick-step{width:65px}
+  .nav-pill{font-size:.7rem;padding:.3rem .5rem}
+}
+
+/* Print styles */
+@media print{
+  .nav-bar,.hero,.scroll-hint{display:none!important}
+  .section{display:block!important}
+  .block{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="float-shape"></div>
+  <div class="float-shape"></div>
+  <div class="float-shape"></div>
+  <div class="hero-content">
+    <h1>My First Ukulele Adventure!</h1>
+    <p class="subtitle">A 15-Day Learning Plan for Young Musicians</p>
+    <span class="age-badge">Designed for Ages 6–8 &nbsp;|&nbsp; With Visual Chord Diagrams</span>
+  </div>
+  <div class="scroll-hint">↓ Scroll to start your adventure ↓</div>
+</section>
+
+<!-- ===== NAV ===== -->
+<nav class="nav-bar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">🎵 Uke Adventure</div>
+    <div class="nav-pills">
+      <button class="nav-pill active" data-target="intro">Start</button>
+      <span class="nav-pill week-label">Wk 1</span>
+      <button class="nav-pill" data-target="day1">1</button>
+      <button class="nav-pill" data-target="day2">2</button>
+      <button class="nav-pill" data-target="day3">3</button>
+      <button class="nav-pill" data-target="day4">4</button>
+      <button class="nav-pill" data-target="day5">5</button>
+      <span class="nav-pill week-label">Wk 2</span>
+      <button class="nav-pill" data-target="day6">6</button>
+      <button class="nav-pill" data-target="day7">7</button>
+      <button class="nav-pill" data-target="day8">8</button>
+      <button class="nav-pill" data-target="day9">9</button>
+      <button class="nav-pill" data-target="day10">10</button>
+      <span class="nav-pill week-label">Wk 3</span>
+      <button class="nav-pill" data-target="day11">11</button>
+      <button class="nav-pill" data-target="day12">12</button>
+      <button class="nav-pill" data-target="day13">13</button>
+      <button class="nav-pill" data-target="day14">14</button>
+      <button class="nav-pill" data-target="day15">15</button>
+      <button class="nav-pill" data-target="reference">📋</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main class="main" id="mainContent"></main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-title">You did it! You're a real ukulele player now! 🎉</div>
+  <p>My First Ukulele Adventure — A 15-Day Learning Plan</p>
+</footer>
+
+<script>
+// ===== DATA =====
+const CHORDS = {
+  C: { name:"C Major", fingers:[{s:1,f:3,fn:"3"}], desc:"Ring finger (3) on A string, Fret 3", feel:"Happy, bright", feelClass:"feel-happy" },
+  Am: { name:"A Minor", fingers:[{s:4,f:2,fn:"2"}], desc:"Middle finger (2) on G string, Fret 2", feel:"Sad, gentle", feelClass:"feel-sad" },
+  F: { name:"F Major", fingers:[{s:2,f:1,fn:"1"},{s:4,f:2,fn:"2"}], desc:"Index on E string Fret 1 + Middle on G string Fret 2", feel:"Warm, full", feelClass:"feel-warm" },
+  G: { name:"G Major", fingers:[{s:3,f:2,fn:"1"},{s:1,f:2,fn:"2"},{s:2,f:3,fn:"3"}], desc:"Index on C Fret 2 + Middle on A Fret 2 + Ring on E Fret 3", feel:"Strong, bold", feelClass:"feel-bold" }
+};
+
+function chordSVG(chord, w=160, h=200) {
+  const c = CHORDS[chord];
+  if(!c) return '';
+  const px=30,py=40,sw=25,fh=32,frets=4;
+  const strX = i => px + i*sw;
+  const fretY = i => py + i*fh;
+  const strings = [4,3,2,1];
+  const fingered = new Set(c.fingers.map(f=>f.s));
+
+  let svg = `<svg class="chord-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+  // Title
+  svg += `<text x="${w/2}" y="20" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-size="15" font-weight="700" fill="#2E86AB">${c.name}</text>`;
+  // Nut
+  svg += `<line x1="${px}" y1="${py}" x2="${px+3*sw}" y2="${py}" stroke="#333" stroke-width="4" stroke-linecap="round"/>`;
+  // String names
+  strings.forEach((s,i) => {
+    const names = {4:'G',3:'C',2:'E',1:'A'};
+    svg += `<text x="${strX(i)}" y="${py-12}" text-anchor="middle" font-size="10" fill="#888" font-weight="600">${names[s]}</text>`;
+  });
+  // Open indicators
+  strings.forEach((s,i) => {
+    if(!fingered.has(s)) {
+      svg += `<text x="${strX(i)}" y="${py-3}" text-anchor="middle" font-size="11" fill="#7FB800" font-weight="700">O</text>`;
+    }
+  });
+  // Fret lines
+  for(let f=1;f<=frets;f++) {
+    svg += `<line x1="${px}" y1="${fretY(f)}" x2="${px+3*sw}" y2="${fretY(f)}" stroke="#ccc" stroke-width="1.5"/>`;
+  }
+  // Fret numbers
+  for(let f=1;f<=frets;f++) {
+    svg += `<text x="${px-14}" y="${fretY(f)-fh/2+5}" text-anchor="middle" font-size="9" fill="#aaa">${f}</text>`;
+  }
+  // Strings
+  strings.forEach((_,i) => {
+    svg += `<line x1="${strX(i)}" y1="${py}" x2="${strX(i)}" y2="${fretY(frets)}" stroke="#bbb" stroke-width="1.5"/>`;
+  });
+  // Finger dots
+  c.fingers.forEach(f => {
+    const col = strings.indexOf(f.s);
+    const cx = strX(col);
+    const cy = fretY(f.f) - fh/2;
+    svg += `<circle cx="${cx}" cy="${cy}" r="11" fill="#E63946"/>`;
+    svg += `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${f.fn}</text>`;
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function strumPatternHTML(name, beats) {
+  let html = `<div class="strum-pattern"><div class="strum-title">${name}</div><div class="strum-beats">`;
+  beats.forEach(b => {
+    const cls = b.dir==='D'?'down':'up';
+    const arrow = b.dir==='D'?'↓':'↑';
+    html += `<div class="strum-beat ${cls}">
+      <div class="strum-arrow">${arrow}</div>
+      <div class="strum-dir">${b.dir==='D'?'Down':'Up'}</div>
+      <div class="strum-count">${b.count}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function pickPatternHTML(name, steps) {
+  let html = `<div class="pick-pattern"><div class="pick-title">${name}</div><div class="pick-steps">`;
+  steps.forEach(s => {
+    const cls = s.f==='T'?'thumb':s.f==='I'?'index':'middle';
+    html += `<div class="pick-step ${cls}">
+      <div class="pick-finger">${s.f}</div>
+      <div class="pick-string">${s.str}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+const P1 = [{dir:'D',count:'1'},{dir:'D',count:'2'},{dir:'D',count:'3'},{dir:'D',count:'4'}];
+const P2 = [{dir:'D',count:'1'},{dir:'D',count:'2'},{dir:'U',count:'&'},{dir:'D',count:'3'},{dir:'U',count:'&'}];
+const FP1 = [{f:'T',str:'G string'},{f:'I',str:'E string'},{f:'M',str:'A string'},{f:'I',str:'E string'}];
+const FP2 = [{f:'T',str:'G string'},{f:'T',str:'C string'},{f:'I',str:'E string'},{f:'M',str:'A string'}];
+
+// ===== DAY DATA =====
+const days = [
+  // DAY 1
+  { id:'day1',num:1,title:'Meet Your Ukulele',emoji:'🎸',
+    goal:'Learn the parts of the ukulele and how to hold it properly',dur:'15–20 min',
+    warmup:['Wiggle your fingers like little spiders for 30 seconds','Shake your hands like flicking water off them','Make fists and open hands 5 times each'],
+    lesson:[
+      {h:'Parts of the Ukulele',items:['Body — the big round part (like a tummy!)','Neck — the long part you hold','Headstock — the very top (like a head!)','Tuning pegs — the twisty knobs at the top','Frets — the metal lines on the neck','Strings — the 4 strings that make music!','Sound hole — the circle where sound comes out']},
+      {h:'How to Hold Your Ukulele',items:['Sit in a chair with your back straight','Place the body against your tummy','Neck points to the left (for right-handed players)','Wrap your right arm gently over the body','Left hand holds the neck — thumb behind, fingers in front','Pretend you\'re giving the ukulele a gentle hug!']}
+    ],
+    exercise:['Pick up and put down the ukulele correctly 5 times','Hold in playing position for 1 minute (use a timer!)','Point to each part and say its name out loud'],
+    song:['Strum all strings gently with your index finger (downward)','Just listen — no chords yet!','Strum slowly 10 times, then quickly 10 times'],
+    tip:'Let your child decorate the ukulele case or strap with stickers to make it personal!',
+    fact:'The ukulele comes from Hawaii! Its name means "jumping flea" in Hawaiian because fingers look like jumping fleas when playing.',
+    chords:[], strums:[], picks:[]
+  },
+  // DAY 2
+  { id:'day2',num:2,title:'String Names & First Strums',emoji:'🎵',
+    goal:'Learn the 4 string names and practice basic downward strumming',dur:'15–20 min',
+    warmup:['Finger wiggles for 30 seconds','Practice holding position from Day 1','Strum all strings gently 5 times'],
+    lesson:[
+      {h:'The 4 Strings (top to bottom)',items:['String 4 (closest to face): G — "Good"','String 3: C — "Cats"','String 2: E — "Eat"','String 1 (closest to floor): A — "Apples"','Memory trick: "Good Cats Eat Apples"']},
+      {h:'Strumming Basics',items:['Use your right index finger to strum','Strum DOWN with the fleshy pad of your finger (not the nail)','Your wrist should be loose, like a wet noodle','Keep arm still — only your wrist moves!']}
+    ],
+    exercise:['Pluck each string and say its name: G, C, E, A','Do 5 times down (G-C-E-A) and 5 times up (A-E-C-G)','Strum all strings DOWN 20 times, keeping steady beat','Count "1-2-3-4" while strumming on each number'],
+    song:['Sing "Good Cats Eat Apples" while plucking each string','String Quiz: parent says a name, child plucks it!'],
+    tip:'Make it a game! Quiz on string names throughout the day — at dinner, in the car.',
+    fact:'Ukuleles have 4 strings, but guitars have 6! That makes the ukulele a great first instrument.',
+    chords:[], strums:[], picks:[]
+  },
+  // DAY 3
+  { id:'day3',num:3,title:'Your First Chord — C Major!',emoji:'✨',
+    goal:'Learn to play the C major chord',dur:'15–20 min',
+    warmup:['Finger stretches: touch each finger to thumb, one at a time','Strum open strings 10 times with steady counting','Name the strings from memory: G-C-E-A'],
+    lesson:[
+      {h:'C Major Chord',items:['Place ring finger (3) on String 1 (A), Fret 3','Press firmly right BEHIND the fret, not on top','Keep other fingers lifted up and out of the way','Thumb stays behind the neck for support','Strum all 4 strings — that\'s a C chord!']},
+      {h:'Finger Pressure Tips',items:['Press hard enough so it doesn\'t buzz','Use your fingertip, not the flat part','Curl your finger like a little bridge']}
+    ],
+    exercise:['Press C, strum 4 times, lift, rest. Repeat 10 times','Hold C and strum while counting to 8 slowly','Switch between open strings and C — 4 strums each, 5 times','Pluck each string while holding C — all should ring clearly'],
+    song:['Strum C chord and sing "C is for Cookie" (Sesame Street!)','March in place while strumming to keep a beat'],
+    tip:'Fingers may feel sore — totally normal! Calluses build up over time. Keep sessions short and fun.',
+    fact:'The C chord is the most popular ukulele chord! You can play hundreds of songs with just a few chords.',
+    chords:['C'], strums:[], picks:[]
+  },
+  // DAY 4
+  { id:'day4',num:4,title:'The A Minor Chord',emoji:'🌙',
+    goal:'Learn Am chord and switch between C and Am',dur:'15–20 min',
+    warmup:['Finger spider walks on table for 30 seconds','Play C chord from memory — strum 8 times','Pluck each string, say its name'],
+    lesson:[
+      {h:'A Minor (Am) Chord',items:['Place middle finger (2) on String 4 (G), Fret 2','Just one finger — like C major!','Strum all 4 strings — that\'s Am!','Notice: Am sounds sad compared to C (happy)']},
+      {h:'Switching C ↔ Am',items:['C: ring finger on String 1, Fret 3','Am: middle finger on String 4, Fret 2','Go slowly at first!','Think: "Lift, Move, Press, Strum"']}
+    ],
+    exercise:['Am chord, strum 4 times, rest. Repeat 10 times','Switch: C (4 strums) → Am (4 strums) — repeat 8 times','Faster: C (2 strums) → Am (2 strums) — repeat 8 times','"Happy-Sad" game: C (happy!) → Am (sad face!)'],
+    song:['Make up a story: "Once upon a time (C) ... a storm came (Am)!"','Create your own happy/sad story with two chords'],
+    tip:'Celebrate small wins! Switching chords once without looking deserves a high five!',
+    fact:'Major chords sound happy, minor chords sound sad. Musicians use both to tell stories with music!',
+    chords:['Am','C'], strums:[], picks:[]
+  },
+  // DAY 5
+  { id:'day5',num:5,title:'The F Major Chord',emoji:'🌺',
+    goal:'Learn F chord and practice all 3 chords',dur:'20 min',
+    warmup:['Hand and finger stretches','Play C (4 strums) and Am (4 strums) from memory','Quick string name quiz'],
+    lesson:[
+      {h:'F Major Chord',items:['Index finger (1) on String 2 (E), Fret 1','Middle finger (2) on String 4 (G), Fret 2','Two fingers this time! Take your time','Strum all 4 strings — F major!']},
+      {h:'3-Chord Sequence',items:['C → Am → F → Am — very common in songs!','Go SLOWLY — it\'s okay to take a few seconds','Focus on clean sound first, speed later']}
+    ],
+    exercise:['F chord, strum 4 times, rest. Repeat 10 times','Check each string while holding F — all ring clearly?','Sequence: C (4) → Am (4) → F (4) → Am (4)','Repeat full sequence 5 times'],
+    song:['Strum freely and make up a "song" with three chords','Sing "Twinkle Twinkle" while strumming along'],
+    tip:'If F is tough with two fingers, spend extra time. No rush — mastery beats speed.',
+    fact:'With just C, Am, and F you can already play simplified versions of many popular songs!',
+    chords:['F'], strums:[], picks:[]
+  },
+  // DAY 6
+  { id:'day6',num:6,title:'Review + Strumming Patterns',emoji:'🥁',
+    goal:'Solidify C, Am, F and learn strumming patterns',dur:'20 min',
+    warmup:['Hand and finger stretches (1 min)','Play each chord from memory: C, Am, F'],
+    lesson:[
+      {h:'Pattern 1 — All Downs',items:['Strum DOWN on every beat: 1, 2, 3, 4','Keep it EVEN — clap the rhythm first']},
+      {h:'Pattern 2 — Down-Down-Up-Down-Up',items:['This adds UP strums! Brush upward','Say: "Down, Down, Up, Down, Up"','Up strums are lighter and softer','Go very slowly at first']}
+    ],
+    exercise:['C with Pattern 1 (all downs) for 1 minute','Am with Pattern 1 for 1 minute','Pattern 2 on C — repeat 10 times slowly','Switch C and Am using Pattern 2'],
+    song:['Play along to a slow clapping beat set by parent','"Robot vs Human" game: stiff robot → smooth human'],
+    tip:'Clap the pattern on a table first before trying on the ukulele. Helps rhythm sink in!',
+    fact:null,
+    chords:[], strums:['p1','p2'], picks:[]
+  },
+  // DAY 7
+  { id:'day7',num:7,title:'The G Major Chord',emoji:'💪',
+    goal:'Learn G chord — your 4th chord!',dur:'20 min',
+    warmup:['Finger exercises and hand stretches','Play C, Am, F with 4 strums each','Practice Pattern 2 on any chord'],
+    lesson:[
+      {h:'G Major (3 fingers!)',items:['Index (1): String 3 (C), Fret 2','Middle (2): String 1 (A), Fret 2','Ring (3): String 2 (E), Fret 3','Hardest chord yet — 3 fingers at once!','Place one at a time: index → middle → ring']},
+      {h:'Tips for G',items:['Curl fingers so they don\'t touch other strings','If buzzy, check each string individually','It\'s okay to take 5-10 seconds at first!']}
+    ],
+    exercise:['Place G fingers 10 times (place, strum, lift, repeat)','Pluck each string while holding G — all clear?','Switch C ↔ G: 4 strums each, repeat 8 times','Try: C → G → Am → F — the famous 4-chord progression!'],
+    song:['The C-G-Am-F pattern is in SO many songs!','Try humming "Let It Go" or "Somewhere Over the Rainbow"'],
+    tip:'G is challenging! If frustrated, take a 5-minute dance break and come back.',
+    fact:'The C-G-Am-F progression is called the most popular chord progression in pop music — used in hundreds of hits!',
+    chords:['G'], strums:[], picks:[]
+  },
+  // DAY 8
+  { id:'day8',num:8,title:'First Song — "You Are My Sunshine"',emoji:'☀️',
+    goal:'Play a real song using C and G!',dur:'20–25 min',
+    warmup:['Hand stretches and finger wiggles','Play all 4 chords: C, Am, F, G','Practice Pattern 2 on C'],
+    lesson:[
+      {h:'"You Are My Sunshine" — Simplified',items:['Uses just C and G chords','Simple down strums, 4 per chord']},
+      {h:'Chord Map',items:['[C] You are my sunshine, my only sunshine','[G] You make me happy when skies are gray','[C] You\'ll never know dear, how much I love you','[G] Please don\'t take my [C] sunshine away']},
+      {h:'Tips',items:['Don\'t worry about exact timing — just get close!','Sing along while strumming — messy is okay!']}
+    ],
+    exercise:['Switch C to G 10 times quickly','Play through 3 times slowly (just chords)','Play 3 more times adding singing','Speed up a tiny bit each time'],
+    song:['Perform for family or stuffed animals!','Record a video to see progress'],
+    tip:'HUGE milestone — first real song! Make it special. Set up a mini concert!',
+    fact:'"You Are My Sunshine" was written in 1939 — popular for almost 100 years!',
+    chords:['C','G'], strums:[], picks:[]
+  },
+  // DAY 9
+  { id:'day9',num:9,title:'Reading Chord Diagrams',emoji:'🔍',
+    goal:'Understand frets and read chord diagrams',dur:'15–20 min',
+    warmup:['Finger exercises','Play "You Are My Sunshine" once through'],
+    lesson:[
+      {h:'Understanding Frets',items:['Numbered from headstock: 1, 2, 3, 4...','Fret 1 is closest to tuning pegs','Place finger BEHIND the metal bar, not on top']},
+      {h:'Reading Chord Diagrams',items:['Vertical lines = strings (G, C, E, A left to right)','Horizontal lines = frets','Red dots = where to put fingers','Number in dot = which finger','O at top = play string open','This skill lets you learn ANY chord from a book!']}
+    ],
+    exercise:['Parent draws diagrams, child identifies the chord','Child draws diagrams for C, Am, F, G from memory','Play each chord after drawing to verify'],
+    song:['"Chord Detective" game: parent draws random diagram, child plays it','Look up one new chord online together'],
+    tip:'Print chord diagrams and pin them near the practice spot for quick reference!',
+    fact:null,
+    chords:['C','Am','F','G'], strums:[], picks:[]
+  },
+  // DAY 10
+  { id:'day10',num:10,title:'Fingerpicking Basics',emoji:'👆',
+    goal:'Learn fingerpicking as an alternative to strumming',dur:'20 min',
+    warmup:['Finger stretches — focus on right hand','C-G-Am-F progression with strumming'],
+    lesson:[
+      {h:'Right Hand Finger Assignments',items:['Thumb (T) = String 4 (G) and String 3 (C)','Index (I) = String 2 (E)','Middle (M) = String 1 (A)','Pinky and ring finger rest on the body']},
+      {h:'Pattern 1 — Simple Roll',items:['T – I – M – I (Thumb, Index, Middle, Index)','Start on open strings, just practice right hand','Go VERY slowly, say each finger name']},
+      {h:'Pattern 2 — Thumb Walk',items:['T(G) – T(C) – I – M','Thumb "walks" across two strings first']}
+    ],
+    exercise:['Pattern 1 on open strings 20 times','Hold C and do Pattern 1 ten times','Pattern 1 on Am ten times','Challenge: switch C → Am while keeping pattern going'],
+    song:['Play pattern softly like a lullaby','Then fast like a happy dance — feel the difference!'],
+    tip:'Fingerpicking is harder — even 5 good repetitions is a great start!',
+    fact:'Israel Kamakawiwoʻole\'s "Somewhere Over the Rainbow" uses fingerpicking — over a billion YouTube views!',
+    chords:[], strums:[], picks:['fp1','fp2']
+  },
+  // DAY 11
+  { id:'day11',num:11,title:'Song: "Row, Row, Row Your Boat"',emoji:'🚣',
+    goal:'Learn a new song and practice timing',dur:'20 min',
+    warmup:['All 4 chords: C, Am, F, G (4 strums each)','Fingerpicking Pattern 1 on C for 1 min'],
+    lesson:[
+      {h:'Chord Map',items:['[C] Row, row, row your boat, gently down the stream','[C] Merrily merrily merrily merrily, life is but a dream','The whole song uses JUST the C chord!','Focus on keeping a steady rhythm']},
+      {h:'Make It Interesting',items:['Try Pattern 2 (Down-Down-Up-Down-Up)','Try fingerpicking instead of strumming','Sing fast, then slow, then silly voice!']}
+    ],
+    exercise:['Steady down strums 3 times','Pattern 2 strumming 3 times','Fingerpicking 2 times','Play "You Are My Sunshine" once to keep it fresh'],
+    song:['Sing as a round with family!','You play, they start singing when you reach "gently"'],
+    tip:'One-chord songs build confidence — child can focus entirely on rhythm.',
+    fact:null,
+    chords:['C'], strums:[], picks:[]
+  },
+  // DAY 12
+  { id:'day12',num:12,title:'Song: "I\'m Yours" (Simplified)',emoji:'🏝️',
+    goal:'Play the famous 4-chord progression in a real song',dur:'20–25 min',
+    warmup:['Full warm-up: stretches, all chords, Pattern 2','Quick "You Are My Sunshine"'],
+    lesson:[
+      {h:'"I\'m Yours" — Simplified',items:['Uses the C-G-Am-F progression you know!','Each chord gets 4 down strums']},
+      {h:'Chord Sequence (repeat)',items:['[C] 4 strums → [G] 4 strums → [Am] 4 strums → [F] 4 strums','Just repeat over and over!','Hum or sing "da da da" to the melody']},
+      {h:'Level Up',items:['Try Down-Down-Up-Down-Up for island feel','Make up-strums lighter than downs']}
+    ],
+    exercise:['C-G-Am-F slowly 5 times','Speed up, play 5 more times','Add bouncy strum, play 5 times','Hum melody while playing'],
+    song:['Search YouTube: "I\'m Yours ukulele play along slow"','Great family jam session song!'],
+    tip:'Playing along with recordings is incredibly motivating for kids!',
+    fact:'Jason Mraz plays this song on ukulele in his live concerts!',
+    chords:['C','G','Am','F'], strums:['p2'], picks:[]
+  },
+  // DAY 13
+  { id:'day13',num:13,title:'Dynamics & Expression',emoji:'🎭',
+    goal:'Learn to play loud/soft, fast/slow',dur:'20 min',
+    warmup:['Finger stretches and chord warm-up','Play "I\'m Yours" progression once'],
+    lesson:[
+      {h:'Musical Dynamics',items:['Forte (f) = LOUD — more energy, bigger arm movement','Piano (p) = soft — gentle, small movements','Crescendo = gradually getting louder 📈','Decrescendo = gradually getting softer 📉']},
+      {h:'Speed Control',items:['Tempo = how fast or slow you play','Slow = calm, sleepy  |  Fast = exciting, energetic','Same chord at different speeds changes the feeling!']},
+      {h:'Putting It Together',items:['C soft → Am loud — hear the contrast!','4-chord progression: start soft, end loud','This is how musicians tell stories with sound!']}
+    ],
+    exercise:['C: 4 strums soft, 4 loud. Repeat 5 times','4-chord progression with crescendo','4-chord progression with decrescendo','"You Are My Sunshine": verse soft, chorus loud'],
+    song:['"Emotion Conductor": parent calls emotions, child plays!','Make the uke sound like a thunderstorm... a butterfly... a marching band!'],
+    tip:'This is where music gets REALLY fun! Encourage dramatic and silly dynamics.',
+    fact:'Orchestra conductors use hand signals for loud and soft. Your child is their own conductor!',
+    chords:[], strums:[], picks:[]
+  },
+  // DAY 14
+  { id:'day14',num:14,title:'Putting It All Together',emoji:'🧩',
+    goal:'Review everything and prepare for the concert',dur:'25 min',
+    warmup:['Complete warm-up: stretches, all chords, both strum patterns'],
+    lesson:[
+      {h:'Grand Review — Chords',items:['C Major: ring finger on A string, Fret 3','Am: middle finger on G string, Fret 2','F Major: index on E Fret 1 + middle on G Fret 2','G Major: index on C Fret 2 + middle on A Fret 2 + ring on E Fret 3']},
+      {h:'Grand Review — Patterns',items:['Pattern 1: Down-Down-Down-Down','Pattern 2: Down-Down-Up-Down-Up','Fingerpicking: T-I-M-I']},
+      {h:'Grand Review — Songs',items:['"Row Your Boat" (C only)','"You Are My Sunshine" (C + G)','"I\'m Yours" pattern (C-G-Am-F)']}
+    ],
+    exercise:['Each chord held for 4 counts','4-chord progression with Pattern 2, five times','Play all 3 songs once each','Pick FAVORITE — play 3 extra times with feeling!'],
+    song:['Create a setlist for tomorrow\'s concert: pick 2-3 songs','Practice transitions between songs','Decide dynamics: which parts loud? soft?'],
+    tip:'Help write and decorate a setlist on paper. The concert should feel like a real event!',
+    fact:null,
+    chords:['C','Am','F','G'], strums:['p1','p2'], picks:['fp1']
+  },
+  // DAY 15
+  { id:'day15',num:15,title:'Concert Day!',emoji:'🎉',
+    goal:'Perform your songs and celebrate!',dur:'25–30 min',
+    warmup:['Gentle finger stretches','Play through setlist once quietly','3 deep breaths to calm nerves'],
+    lesson:[
+      {h:'Pre-Show Checklist',items:['✅ Ukulele is tuned (use a tuning app)','✅ Setlist is ready','✅ Audience gathered (family, friends, stuffed animals, pets!)','✅ Performer has had a snack and water']},
+      {h:'Performance Tips',items:['Smile at your audience before you start!','Take a breath before each song','Mistakes? Keep going — audience won\'t notice!','Play with feeling — use your dynamics!','Take a bow at the end! 🎀']},
+      {h:'After the Concert',items:['CELEBRATE! You are a ukulele player!','Talk about your favorite part','Plan what to learn next']}
+    ],
+    exercise:['Full setlist run-through before the "real" concert','PERFORM YOUR CONCERT!','After: improvise — play whatever sounds good!'],
+    song:['Take photos and videos!','Create a "Ukulele Player" certificate','Start dreaming about new songs'],
+    tip:'Make it special with snacks, decorations, a hand-made poster. Your child accomplished something incredible!',
+    fact:'Pro musicians still get nervous! Stage fright is normal. The trick is to focus on having fun.',
+    chords:[], strums:[], picks:[]
+  }
+];
+
+const dayTopics = days.map(d => d.title);
+
+// ===== RENDER FUNCTIONS =====
+function renderIntro() {
+  return `
+  <section class="section active" id="sec-intro">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">Your Adventure Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-days"><span>Day 1</span><span>Day 8</span><span>Day 15</span></div>
+    </div>
+    <h1 style="font-family:'Baloo 2',cursive;font-size:2rem;color:var(--ocean);margin-bottom:.5rem">Welcome, Young Musician! 🎶</h1>
+    <p style="font-size:1.05rem;margin-bottom:1.5rem">In the next 15 days, you'll go from holding a ukulele for the very first time to performing your own mini concert! Let's get started with the basics.</p>
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--coral);margin-bottom:.8rem">The 4 Ukulele Strings</h2>
+    <p style="margin-bottom:.5rem">Remember: <strong>"Good Cats Eat Apples"</strong> (G – C – E – A)</p>
+    <div class="string-ref">
+      <div class="string-box s4"><span class="note">G</span><span class="label">String 4 · Closest to you</span></div>
+      <div class="string-box s3"><span class="note">C</span><span class="label">String 3</span></div>
+      <div class="string-box s2"><span class="note">E</span><span class="label">String 2</span></div>
+      <div class="string-box s1"><span class="note">A</span><span class="label">String 1 · Closest to floor</span></div>
+    </div>
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--coral);margin-bottom:.8rem">Left Hand Finger Numbers</h2>
+    <p style="margin-bottom:.5rem">Thumb stays behind the neck — it doesn't get a number!</p>
+    <div class="finger-ref">
+      <div class="finger-box"><span class="num" style="color:var(--coral)">1</span><span class="fname">Index</span><span class="fdesc">(Pointer)</span></div>
+      <div class="finger-box"><span class="num" style="color:var(--palm)">2</span><span class="fname">Middle</span><span class="fdesc">(Tall one)</span></div>
+      <div class="finger-box"><span class="num" style="color:var(--purple)">3</span><span class="fname">Ring</span><span class="fdesc">(Next to pinky)</span></div>
+      <div class="finger-box"><span class="num" style="color:var(--ocean)">4</span><span class="fname">Pinky</span><span class="fdesc">(Little finger)</span></div>
+    </div>
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--coral);margin-bottom:.8rem">How to Read Chord Diagrams</h2>
+    <div class="intro-grid">
+      <div class="info-card">
+        <h3><span class="icon">📊</span> The Grid</h3>
+        <p style="font-size:.9rem">4 vertical lines = 4 strings (G, C, E, A). Horizontal lines = frets, numbered top to bottom. The thick line at top = the nut.</p>
+      </div>
+      <div class="info-card">
+        <h3><span class="icon">🔴</span> Red Dots</h3>
+        <p style="font-size:.9rem">Red circles show where to press. The number inside = which finger to use (1=Index, 2=Middle, 3=Ring). "O" = play open.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin:1.5rem 0">
+      <p style="font-weight:600;margin-bottom:.5rem">Example: C Major Chord</p>
+      ${chordSVG('C',160,200)}
+      <p style="font-size:.8rem;color:var(--drift);margin-top:.3rem">Ring finger (3) on A string, Fret 3. G, C, E strings are open.</p>
+    </div>
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--coral);margin:1.5rem 0 .8rem">Your 15-Day Tracker</h2>
+    <div class="tracker-grid" id="trackerGrid">
+      ${days.map((d,i) => `
+        <div class="tracker-row${getCompleted(i)?' done':''}" data-idx="${i}" onclick="toggleComplete(${i})">
+          <div class="tracker-day">Day ${d.num}</div>
+          <div class="tracker-topic">${d.title} ${d.emoji}</div>
+          <div class="tracker-check">${getCompleted(i)?'✓':''}</div>
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderDay(d) {
+  let chordsHTML = '';
+  if(d.chords.length) {
+    chordsHTML = `<div class="block"><div class="block-label diagram">🔴 Finger Position Diagrams</div>
+      <p style="font-size:.85rem;color:var(--drift);margin-bottom:.8rem">Red dots = where to press. Number = finger to use.</p>
+      <div class="chord-diagrams">${d.chords.map(c => `<div class="chord-diagram-wrap">${chordSVG(c)}</div>`).join('')}</div>
+    </div>`;
+  }
+  let strumsHTML = '';
+  if(d.strums.length) {
+    strumsHTML = '<div class="block"><div class="block-label diagram">🥁 Strumming Patterns</div>';
+    if(d.strums.includes('p1')) strumsHTML += strumPatternHTML('Pattern 1: Steady Down Strums', P1);
+    if(d.strums.includes('p2')) strumsHTML += strumPatternHTML('Pattern 2: Bouncy (Down-Down-Up-Down-Up)', P2);
+    strumsHTML += '</div>';
+  }
+  let picksHTML = '';
+  if(d.picks.length) {
+    picksHTML = '<div class="block"><div class="block-label diagram">👆 Fingerpicking Patterns</div>';
+    if(d.picks.includes('fp1')) picksHTML += pickPatternHTML('Pattern 1: Simple Roll (T-I-M-I)', FP1);
+    if(d.picks.includes('fp2')) picksHTML += pickPatternHTML('Pattern 2: Thumb Walk (T-T-I-M)', FP2);
+    picksHTML += '</div>';
+  }
+
+  const weekLabel = d.num<=5?'Week 1':d.num<=10?'Week 2':'Week 3';
+  const weekColor = d.num<=5?'var(--ocean)':d.num<=10?'var(--coral)':'var(--palm)';
+
+  return `
+  <section class="section" id="sec-${d.id}">
+    <div class="day-header">
+      <div class="day-num" style="background:${weekColor}">${d.num}</div>
+      <div class="day-title-text">
+        <h2>${d.title} ${d.emoji}</h2>
+        <div class="day-meta">
+          <span>⏱ ${d.dur}</span>
+          <span style="color:${weekColor};font-weight:600">${weekLabel}</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--sky);border-radius:var(--radius-sm);padding:.8rem 1rem;margin-bottom:1.2rem;font-size:.95rem">
+      <strong style="color:var(--ocean)">🎯 Goal:</strong> ${d.goal}
+    </div>
+
+    <div class="block">
+      <div class="block-label warmup">☀️ Warm-Up (2–3 min)</div>
+      <ul class="warmup-list">${d.warmup.map(w=>`<li>${w}</li>`).join('')}</ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label lesson">📖 Lesson</div>
+      <ul class="lesson-list">
+        ${d.lesson.map(l => {
+          if(l.h) return `<li class="sub-heading">${l.h}</li>${l.items.map(i=>`<li>${i}</li>`).join('')}`;
+          return `<li>${l}</li>`;
+        }).join('')}
+      </ul>
+    </div>
+
+    ${chordsHTML}
+    ${strumsHTML}
+    ${picksHTML}
+
+    <div class="block">
+      <div class="block-label exercise">🏋️ Practice Exercise</div>
+      <ul class="exercise-list">${d.exercise.map(e=>`<li>${e}</li>`).join('')}</ul>
+    </div>
+
+    ${d.song?`<div class="block">
+      <div class="block-label song">🎵 Song / Activity</div>
+      <ul class="song-list">${d.song.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>`:''}
+
+    ${d.tip?`<div class="tip-box"><span class="box-icon">💡</span><div><strong>Parent Tip:</strong> ${d.tip}</div></div>`:''}
+    ${d.fact?`<div class="fact-box"><span class="box-icon">🌟</span><div><strong>Fun Fact:</strong> ${d.fact}</div></div>`:''}
+
+    <div style="display:flex;justify-content:space-between;margin-top:2rem;gap:1rem;flex-wrap:wrap">
+      ${d.num>1?`<button class="nav-btn" onclick="goTo('day${d.num-1}')">← Day ${d.num-1}</button>`:'<div></div>'}
+      <button class="nav-btn primary" onclick="markDone(${d.num-1})">✅ Mark Day ${d.num} Complete</button>
+      ${d.num<15?`<button class="nav-btn" onclick="goTo('day${d.num+1}')">Day ${d.num+1} →</button>`:`<button class="nav-btn" onclick="goTo('reference')">📋 Reference →</button>`}
+    </div>
+  </section>`;
+}
+
+function renderReference() {
+  return `
+  <section class="section" id="sec-reference">
+    <h1 style="font-family:'Baloo 2',cursive;font-size:2rem;color:var(--ocean);margin-bottom:.3rem">Visual Chord Reference Sheet 📋</h1>
+    <p style="margin-bottom:1.5rem;color:var(--drift)">All 4 chords you learned — keep this handy near your ukulele!</p>
+
+    <div class="chord-ref-grid">
+      ${Object.entries(CHORDS).map(([key,ch]) => `
+        <div class="chord-ref-card">
+          <div class="chord-name">${ch.name}</div>
+          ${chordSVG(key, 160, 200)}
+          <div class="chord-desc">${ch.desc}</div>
+          <span class="chord-feel ${ch.feelClass}">${ch.feel}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.5rem;color:var(--coral);margin:2rem 0 1rem">Strumming Patterns</h2>
+    ${strumPatternHTML('Pattern 1: Steady Down Strums', P1)}
+    ${strumPatternHTML('Pattern 2: Bouncy (Down-Down-Up-Down-Up)', P2)}
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.5rem;color:var(--coral);margin:2rem 0 1rem">Fingerpicking Patterns</h2>
+    ${pickPatternHTML('Pattern 1: Simple Roll (T-I-M-I)', FP1)}
+    ${pickPatternHTML('Pattern 2: Thumb Walk (T-T-I-M)', FP2)}
+
+    <h2 style="font-family:'Baloo 2',cursive;font-size:1.5rem;color:var(--palm);margin:2rem 0 1rem">What's Next? Keep Learning! 🚀</h2>
+    <div class="intro-grid" style="margin-bottom:2rem">
+      <div class="info-card"><h3><span class="icon">🎵</span> New Chords</h3><p style="font-size:.9rem">Learn D minor, G7, and C7 to expand your chord library.</p></div>
+      <div class="info-card"><h3><span class="icon">📺</span> YouTube</h3><p style="font-size:.9rem">Search for kid-friendly ukulele tutorials and play-along videos.</p></div>
+      <div class="info-card"><h3><span class="icon">🎤</span> Sing Along</h3><p style="font-size:.9rem">Try playing along with your favorite songs on the radio!</p></div>
+      <div class="info-card"><h3><span class="icon">🎯</span> Weekly Goal</h3><p style="font-size:.9rem">Learn one new song every week to keep growing!</p></div>
+    </div>
+  </section>`;
+}
+
+// ===== COMPLETION TRACKING =====
+function getCompleted(idx) {
+  try { return JSON.parse(localStorage.getItem('uke-done') || '[]')[idx]; } catch(e) { return false; }
+}
+function setCompleted(idx, val) {
+  try {
+    let arr = JSON.parse(localStorage.getItem('uke-done') || '[]');
+    while(arr.length < 15) arr.push(false);
+    arr[idx] = val;
+    localStorage.setItem('uke-done', JSON.stringify(arr));
+  } catch(e) {}
+}
+function toggleComplete(idx) {
+  setCompleted(idx, !getCompleted(idx));
+  updateTracker();
+  updateProgress();
+}
+function markDone(idx) {
+  setCompleted(idx, true);
+  updateTracker();
+  updateProgress();
+}
+function updateTracker() {
+  const grid = document.getElementById('trackerGrid');
+  if(!grid) return;
+  grid.querySelectorAll('.tracker-row').forEach((row,i) => {
+    const done = getCompleted(i);
+    row.classList.toggle('done', done);
+    row.querySelector('.tracker-check').textContent = done ? '✓' : '';
+  });
+}
+function updateProgress() {
+  const fill = document.getElementById('progressFill');
+  if(!fill) return;
+  let count = 0;
+  for(let i=0;i<15;i++) if(getCompleted(i)) count++;
+  fill.style.width = Math.round(count/15*100) + '%';
+}
+
+// ===== NAVIGATION =====
+let currentSection = 'intro';
+
+function goTo(target) {
+  currentSection = target;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + target);
+  if(sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-pill[data-target]').forEach(p => {
+    p.classList.toggle('active', p.dataset.target === target);
+  });
+  // scroll nav pill into view
+  const activeP = document.querySelector('.nav-pill.active');
+  if(activeP) activeP.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  window.scrollTo({top: document.getElementById('navbar').offsetTop, behavior:'smooth'});
+  updateProgress();
+}
+
+// ===== INIT =====
+function init() {
+  const main = document.getElementById('mainContent');
+  let html = renderIntro();
+  days.forEach(d => { html += renderDay(d); });
+  html += renderReference();
+  // Add button styles
+  html += `<style>
+    .nav-btn{
+      padding:.6rem 1.2rem;border-radius:50px;font-family:'Nunito',sans-serif;
+      font-size:.85rem;font-weight:700;border:2px solid var(--ocean);
+      background:transparent;color:var(--ocean);cursor:pointer;transition:.2s;
+    }
+    .nav-btn:hover{background:var(--ocean);color:#fff}
+    .nav-btn.primary{background:var(--palm);border-color:var(--palm);color:#fff}
+    .nav-btn.primary:hover{background:var(--palm-dark);border-color:var(--palm-dark)}
+  </style>`;
+  main.innerHTML = html;
+
+  // Nav clicks
+  document.querySelectorAll('.nav-pill[data-target]').forEach(pill => {
+    pill.addEventListener('click', () => goTo(pill.dataset.target));
+  });
+
+  updateProgress();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
